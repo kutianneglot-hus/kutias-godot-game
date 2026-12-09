@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> GODOT TEST STARTED <<<
+Image: res://demo/assets/textures/billboards/billboard_google_pixel.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_google_search.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_google_gemini_vert.png loaded: true size: (512, 1024)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_coca_cola.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_coca_cola_vert.png loaded: true size: (512, 1024)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_nasdaq.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_broadway.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Image: res://demo/assets/textures/billboards/billboard_nike.png loaded: true size: (1024, 512)
+ImageTexture created: true
+Shader loaded: true
+>>> GODOT TEST FINISHED SUCCESSFULLY <<<

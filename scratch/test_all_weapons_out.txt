@@ -1,0 +1,126 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:1
++ & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad31-ca19e65eb ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> TESTING ALL IMPORTED WEAPONS <<<
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #0, invalid UID: 'uid://dbracgmpjisom' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #1, invalid UID: 'uid://cls4f5kbc5ko8' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: carbine.glb size: (0.543801, 0.225602, 0.025287) min: (-0.06702, -0.156259, -0.012644)
+WARNING: 'res://demo/assets/models/weapons/battle_rifle.glb': In external resource #0, invalid UID: 'uid://ccabewasu2p6
+u' - using text path instead: 'res://demo/assets/models/weapons/battle_rifle_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/battle_rifle.glb': In external resource #1, invalid UID: 'uid://du1vyy13xpsh
+k' - using text path instead: 'res://demo/assets/models/weapons/battle_rifle_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/battle_rifle.glb': In external resource #2, invalid UID: 'uid://k754elr86ngm
+' - using text path instead: 'res://demo/assets/models/weapons/battle_rifle_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: battle_rifle.glb size: (1.001866, 0.29018, 0.730235) min: (-0.499699, -0.110642, -0.693375)
+SUCCESS: pump_shotgun.glb size: (0.634081, 0.192592, 0.507) min: (-0.317026, -0.065247, -0.423)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #0, invalid UID: 'uid://d4j2q3ds78ip1' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #1, invalid UID: 'uid://bog5o7prgsfd2' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #2, invalid UID: 'uid://cog4ws62kblos' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: pistol.glb size: (0.137038, 0.132159, 0.154375) min: (-0.080433, -0.043505, -0.066875)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #0, invalid UID: 'uid://0tnequfam
+u00' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #1, invalid UID: 'uid://d06f33nu8
+10de' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #2, invalid UID: 'uid://ix5q5wm8u
+bei' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: rocket_launcher.glb size: (1.182842, 0.322412, 0.131743) min: (-0.427177, -0.180248, -0.065872)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #0, invalid UID: 'uid://c3dofd3nw81o
+y' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #1, invalid UID: 'uid://cc2lobpa2cmi
+c' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #2, invalid UID: 'uid://cagkwt6oflco
+0' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: sniper_rifle.glb size: (1.125325, 0.204273, 0.052539) min: (-0.341116, -0.061857, -0.026278)
+WARNING: 'res://demo/assets/models/weapons/smg.glb': In external resource #0, invalid UID: 'uid://nvjxsbmeq1j0' - using
+ text path instead: 'res://demo/assets/models/weapons/smg_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/smg.glb': In external resource #1, invalid UID: 'uid://xencl3vv5mxm' - using
+ text path instead: 'res://demo/assets/models/weapons/smg_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+WARNING: 'res://demo/assets/models/weapons/smg.glb': In external resource #2, invalid UID: 'uid://dvriqqfg0u0lf' - usin
+g text path instead: 'res://demo/assets/models/weapons/smg_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/test_all_importe
+d_weapons.gd:17)
+SUCCESS: smg.glb size: (0.234636, 0.236903, 0.204812) min: (-0.110634, -0.177489, -0.122062)

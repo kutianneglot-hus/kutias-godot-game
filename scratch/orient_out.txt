@@ -1,0 +1,76 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Checking weapon orientations...
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #0, invalid UID: 'uid://dbracgmpjisom' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #1, invalid UID: 'uid://cls4f5kbc5ko8' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+carbine.glb -> size: (0.543801, 0.225602, 0.025287) min: (-0.06702, -0.156259, -0.012644) max: (0.476781, 0.069344, 0.012644)
+pump_shotgun.glb -> size: (0.634081, 0.192592, 0.507) min: (-0.317026, -0.065247, -0.423) max: (0.317054, 0.127345, 0.084)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #0, invalid UID: 'uid://d4j2q3ds78ip1' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #1, invalid UID: 'uid://bog5o7prgsfd2' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #2, invalid UID: 'uid://cog4ws62kblos' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+pistol.glb -> size: (0.148446, 0.129912, 0.154375) min: (-0.080433, -0.041258, -0.066875) max: (0.068013, 0.088654, 0.0875)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #0, invalid UID: 'uid://0tnequfam
+u00' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #1, invalid UID: 'uid://d06f33nu8
+10de' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #2, invalid UID: 'uid://ix5q5wm8u
+bei' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+rocket_launcher.glb -> size: (0.85423, 0.24612, 0.131743) min: (-0.427177, -0.180248, -0.065872) max: (0.427053, 0.065872, 0.065872)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #0, invalid UID: 'uid://c3dofd3nw81o
+y' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #1, invalid UID: 'uid://cc2lobpa2cmi
+c' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #2, invalid UID: 'uid://cagkwt6oflco
+0' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_orientations.gd:15)
+sniper_rifle.glb -> size: (1.125325, 0.204273, 0.052539) min: (-0.341116, -0.061857, -0.026278) max: (0.784208, 0.142416, 0.026261)

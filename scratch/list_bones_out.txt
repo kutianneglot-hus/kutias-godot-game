@@ -1,0 +1,70 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:1
++ & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad31-ca19e65eb ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: 'res://demo/assets/models/player/Soldier.glb': In external resource #0, invalid UID: 'uid://h7gj25l423of' - us
+ing text path instead: 'res://demo/assets/models/player/Soldier_vanguard_vanguard_diffuse_tga.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/list_bones.gd:4)
+WARNING: 'res://demo/assets/models/player/Soldier.glb': In external resource #1, invalid UID: 'uid://cko76xtnntt1i' - u
+sing text path instead: 'res://demo/assets/models/player/Soldier_file2.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (C:/Users/user/.gemini/antigravity/brain/bfff2e32-5886-4215-bb70-a7a692f69523/scratch/list_bones.gd:4)
+Bone count: 49
+Bone 0: mixamorig_Hips parent: -1
+Bone 1: mixamorig_Spine parent: 0
+Bone 2: mixamorig_Spine1 parent: 1
+Bone 3: mixamorig_Spine2 parent: 2
+Bone 4: mixamorig_Neck parent: 3
+Bone 5: mixamorig_Head parent: 4
+Bone 6: mixamorig_LeftShoulder parent: 3
+Bone 7: mixamorig_LeftArm parent: 6
+Bone 8: mixamorig_LeftForeArm parent: 7
+Bone 9: mixamorig_LeftHand parent: 8
+Bone 10: mixamorig_LeftHandThumb1 parent: 9
+Bone 11: mixamorig_LeftHandThumb2 parent: 10
+Bone 12: mixamorig_LeftHandIndex1 parent: 9
+Bone 13: mixamorig_LeftHandIndex2 parent: 12
+Bone 14: mixamorig_LeftHandIndex3 parent: 13
+Bone 15: mixamorig_LeftHandMiddle1 parent: 9
+Bone 16: mixamorig_LeftHandMiddle2 parent: 15
+Bone 17: mixamorig_LeftHandMiddle3 parent: 16
+Bone 18: mixamorig_LeftHandRing1 parent: 9
+Bone 19: mixamorig_LeftHandRing2 parent: 18
+Bone 20: mixamorig_LeftHandRing3 parent: 19
+Bone 21: mixamorig_LeftHandPinky1 parent: 9
+Bone 22: mixamorig_LeftHandPinky2 parent: 21
+Bone 23: mixamorig_RightShoulder parent: 3
+Bone 24: mixamorig_RightArm parent: 23
+Bone 25: mixamorig_RightForeArm parent: 24
+Bone 26: mixamorig_RightHand parent: 25
+Bone 27: mixamorig_RightHandThumb1 parent: 26
+Bone 28: mixamorig_RightHandThumb2 parent: 27
+Bone 29: mixamorig_RightHandThumb3 parent: 28
+Bone 30: mixamorig_RightHandIndex1 parent: 26
+Bone 31: mixamorig_RightHandIndex2 parent: 30
+Bone 32: mixamorig_RightHandIndex3 parent: 31
+Bone 33: mixamorig_RightHandMiddle1 parent: 26
+Bone 34: mixamorig_RightHandMiddle2 parent: 33
+Bone 35: mixamorig_RightHandMiddle3 parent: 34
+Bone 36: mixamorig_RightHandRing1 parent: 26
+Bone 37: mixamorig_RightHandRing2 parent: 36
+Bone 38: mixamorig_RightHandRing3 parent: 37
+Bone 39: mixamorig_RightHandPinky1 parent: 26
+Bone 40: mixamorig_RightHandPinky2 parent: 39
+Bone 41: mixamorig_LeftUpLeg parent: 0
+Bone 42: mixamorig_LeftLeg parent: 41
+Bone 43: mixamorig_LeftFoot parent: 42
+Bone 44: mixamorig_LeftToeBase parent: 43
+Bone 45: mixamorig_RightUpLeg parent: 0
+Bone 46: mixamorig_RightLeg parent: 45
+Bone 47: mixamorig_RightFoot parent: 46
+Bone 48: mixamorig_RightToeBase parent: 47

@@ -1,0 +1,19 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- Bone Hierarchy ---
+RightShoulder parent: 3
+RightArm parent: 23
+RightForeArm parent: 24
+RightHand parent: 25
+RightShoulder rest: [X: (0.0, 1.0, 0.0), Y: (-1.0, 0.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-6.823778, 11.75662, -2.117723)]
+RightArm rest: [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-3.183563, 14.05753, -0.05926)]
+RightForeArm rest: [X: (1.0, -0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, -0.0, 1.0), O: (0.0, 23.1602, 0.0)]
+RightHand rest: [X: (1.0, -0.0, -0.0), Y: (0.0, 1.0, -0.0), Z: (0.0, 0.0, 1.0), O: (-0.000015, 24.14341, -0.000017)]

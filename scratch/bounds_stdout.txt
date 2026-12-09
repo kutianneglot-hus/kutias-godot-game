@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> CHECKING ZOMBIE MODEL DIMENSIONS <<<
+Found 2 MeshInstance3D nodes
+Mesh: Object_7 AABB: [P: (-0.027198, 1.518013, 0.100164), S: (0.10937, 0.2188, 0.14584)] Size: (0.10937, 0.2188, 0.14584)
+Mesh: Object_9 AABB: [P: (-1.02376, -0.00284, -0.15972), S: (2.04752, 1.84692, 0.31423)] Size: (2.04752, 1.84692, 0.31423)
+Playing WALK animation...
+Current animation: WALK

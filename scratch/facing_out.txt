@@ -1,0 +1,15 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Hips pos: (-0.001602, 0.011475, 1.061308)
+Head pos: (0.000296, -0.054995, 1.568636)
+Character rot degrees: (-90.0, 0.0, 0.0)
+Character scale: (0.01, 0.01, 0.01)
+mixamorig_Head node pos in Soldier local space: (0.02957, -5.499487, 156.8636)

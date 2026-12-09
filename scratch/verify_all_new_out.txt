@@ -1,0 +1,50 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> RUNNING FULL VERIFICATION TEST: PHYSICS, WEAPONS, GREEN ZOMBIES & BLOOD <<<
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _update_gun_mesh (res://demo/src/player_survivor.gd:987)
+       [1] _ready (res://demo/src/player_survivor.gd:114)
+       [2] _spawn_player (res://demo/src/zombie_game_manager.gd:170)
+       [3] _ready (res://demo/src/zombie_game_manager.gd:79)
+1. Found Player! HP=100.0 pos=(0.0, 0.723333, 18.0)
+   Soldier facing rot: (0.0, 0.0, 0.0)
+2. Testing all 6 weapons:
+   - Weapon: M4A1 РАЙФЛ Muzzle pos: (0.243627, 1.975724, 17.09718)
+   - Weapon: ДРОБОВИК 870 Muzzle pos: (0.243721, 1.975885, 17.03718)
+   - Weapon: GLOCK 19 Muzzle pos: (0.243004, 1.97465, 17.49718)
+   - Weapon: РПГ-7 ДЕВАСТАТОР Muzzle pos: (0.243814, 1.976046, 16.97718)
+   - Weapon: M134 ВУЛКАН МИНИГАН Muzzle pos: (0.243877, 1.976153, 16.93718)
+   - Weapon: ПЛАЗМЕННЫЙ РЕЛЬСОТРОН Muzzle pos: (0.24397, 1.976314, 16.87718)
+3. Testing weapon firing mechanisms:
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _update_gun_mesh (res://demo/src/player_survivor.gd:987)
+       [1] _switch_weapon (res://demo/src/player_survivor.gd:937)
+       [2] _process (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/verify_all_new.gd:31)
+   Rifle fired! Gun kick recoil Z=0.045
+   Shotgun fired! Recoil kick=7.0
+   Railgun plasma beam fired!
+   RPG rocket launched!
+4. Testing Zombies (Total in scene: 3):
+   Zombie type: 0 HP: 60.0
+   Shader mats cached count: 2
+   Testing bullet body hit (damage=30):
+   Zombie HP: 30.0 Knockback velocity: (2.808458, 0.0, 6.95432)
+   Testing heavy blast (damage=160):
+   Zombie HP: -130.0 Knockback velocity: (15.92396, 10.775, 39.43099)
+>>> SUCCESS: ALL TESTS PASSED WITH 0 ERRORS! COMPLETE SYSTEM VERIFIED! <<<
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

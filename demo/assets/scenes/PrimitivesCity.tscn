@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dipn6t27p0nap"]
+
+[ext_resource type="Script" path="res://demo/assets/scenes/new_york_city.gd" id="1_nyc"]
+
+[node name="PrimitivesCity" type="Node3D"]
+script = ExtResource("1_nyc")

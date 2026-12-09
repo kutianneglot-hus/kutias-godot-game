@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> TESTING FULL NYC CITY SCENE <<<
+Instantiated Sky3DDemo successfully!
+City children count after _ready: 8
+ - Skyscrapers (50 children)
+ - StreetsAndSidewalks (138 children)
+ - Vehicles (94 children)
+ - Pedestrians (50 children)
+ - Props (42 children)
+ - CentralPark (1 children)
+ - StreetLights (100 children)
+ - TrafficLights (72 children)
+Total Skyscrapers/Buildings: 50
+TimesSquareTower found: true
+TimesSquareTower children: 40
+   - Billboard/Feature: @Node3D@1063 with 6 subnodes
+   - Billboard/Feature: @Node3D@1096 with 3 subnodes
+   - Billboard/Feature: @Node3D@1100 with 3 subnodes
+   - Billboard/Feature: @Node3D@1104 with 3 subnodes
+   - Billboard/Feature: @Node3D@1108 with 3 subnodes
+   - Billboard/Feature: @Node3D@1112 with 3 subnodes
+   - Billboard/Feature: @Node3D@1116 with 3 subnodes
+   - Billboard/Feature: @Node3D@1120 with 3 subnodes
+   - Billboard/Feature: @Node3D@1124 with 3 subnodes
+   - Billboard/Feature: HVAC_Chiller with 4 subnodes
+   - Billboard/Feature: WaterTower with 10 subnodes
+Total Vehicles: 94
+Total Traffic Signals: 72
+Total Props (LinkNYC kiosks, subway, hydrants, steam): 42
+Simulating 10 frames of city life...
+>>> ALL CITY TESTS COMPLETED SUCCESSFULLY WITH ZERO ERRORS <<<

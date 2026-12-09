@@ -1,0 +1,16 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MeshInstance3D: Object_7
+  surface 0 mat: zombie_MAT (res://demo/assets/models/zombie/scene.gltf::StandardMaterial3D_6b042):<StandardMaterial3D#-9223372010430659125> class: StandardMaterial3D
+    albedo_color: (1.0, 1.0, 1.0, 1.0) texture: <Object#null>
+MeshInstance3D: Object_9
+  surface 0 mat: zombie_MAT (res://demo/assets/models/zombie/scene.gltf::StandardMaterial3D_6b042):<StandardMaterial3D#-9223372010430659125> class: StandardMaterial3D
+    albedo_color: (1.0, 1.0, 1.0, 1.0) texture: <Object#null>

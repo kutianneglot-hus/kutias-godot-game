@@ -1,0 +1,35 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_rhand_eval.gd:22)
+RightHandAttach global pos: (0.0, 0.0, 0.0)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+RightHandAttach global rot deg: (0.0, 0.0, 0.0)
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_rhand_eval.gd:23)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_rhand_eval.gd:24)
+RightHandAttach basis X: (1.0, 0.0, 0.0)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_rhand_eval.gd:25)
+RightHandAttach basis Y: (0.0, 1.0, 0.0)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/check_rhand_eval.gd:26)
+RightHandAttach basis Z: (0.0, 0.0, 1.0)

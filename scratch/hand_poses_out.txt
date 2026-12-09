@@ -1,0 +1,22 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Pose 1:
+  RHand pos: (0.378794, 1.145141, 0.042032) forward: (-0.005, -0.002962, 0.008138)
+  LHand pos: (-0.378816, 1.7454, 0.258746) forward: (-0.005, 0.002962, -0.008138)
+Pose 2:
+  RHand pos: (0.25733, 1.1363, 0.017647) forward: (-0.007071, -0.00183, 0.00683)
+  LHand pos: (-0.257551, 1.796241, 0.19295) forward: (-0.007071, 0.00183, -0.00683)
+Pose 3:
+  RHand pos: (0.202007, 1.150214, -0.001408) forward: (-0.00342, -0.001632, 0.009254)
+  LHand pos: (-0.202451, 1.808545, 0.113064) forward: (-0.00342, 0.001632, -0.009254)
+Pose 4:
+  RHand pos: (0.310517, 1.12564, 0.180549) forward: (-0.00766, 0.0, 0.006428)
+  LHand pos: (-0.310565, 1.832117, 0.178867) forward: (-0.00766, -0.0, -0.006428)

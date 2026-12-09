@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+>>> TESTING MATERIALS & SHADERS <<<
+real_billboard.gdshader loaded: true
+Loaded billboard_google_pixel.png ((1024, 512))
+Material created for billboard_google_pixel.png: true
+Loaded billboard_google_search.png ((1024, 512))
+Material created for billboard_google_search.png: true
+Loaded billboard_google_gemini_vert.png ((512, 1024))
+Material created for billboard_google_gemini_vert.png: true
+Loaded billboard_coca_cola.png ((1024, 512))
+Material created for billboard_coca_cola.png: true
+Loaded billboard_coca_cola_vert.png ((512, 1024))
+Material created for billboard_coca_cola_vert.png: true
+Loaded billboard_nasdaq.png ((1024, 512))
+Material created for billboard_nasdaq.png: true
+Loaded billboard_broadway.png ((1024, 512))
+Material created for billboard_broadway.png: true
+Loaded billboard_nike.png ((1024, 512))
+Material created for billboard_nike.png: true
+Loaded kiosk_google_maps.png ((256, 512))
+Material created for kiosk_google_maps.png: true
+Loaded street_signs.png ((512, 256))
+Material created for street_signs.png: true
+Loaded bus_dest_sign.png ((512, 128))
+Material created for bus_dest_sign.png: true
+>>> ALL MATERIAL TESTS PASSED <<<

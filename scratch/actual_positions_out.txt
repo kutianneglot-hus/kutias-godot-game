@@ -1,0 +1,43 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #0, invalid UID: 'uid://dbracgmpjisom' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _update_gun_mesh (res://demo/src/player_survivor.gd:865)
+       [1] _ready (res://demo/src/player_survivor.gd:114)
+       [2] _spawn_player (res://demo/src/zombie_game_manager.gd:170)
+       [3] _ready (res://demo/src/zombie_game_manager.gd:79)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #1, invalid UID: 'uid://cls4f5kbc5ko8' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _update_gun_mesh (res://demo/src/player_survivor.gd:865)
+       [1] _ready (res://demo/src/player_survivor.gd:114)
+       [2] _spawn_player (res://demo/src/zombie_game_manager.gd:170)
+       [3] _ready (res://demo/src/zombie_game_manager.gd:79)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _update_gun_mesh (res://demo/src/player_survivor.gd:865)
+       [1] _ready (res://demo/src/player_survivor.gd:114)
+       [2] _spawn_player (res://demo/src/zombie_game_manager.gd:170)
+       [3] _ready (res://demo/src/zombie_game_manager.gd:79)
+Player pos: (0.0, 0.863889, 18.0)
+Right Hand Attach global pos: (-0.444287, 2.310986, 17.56946)
+Gun Anchor global pos: (-0.444287, 2.310986, 17.56946)
+Gun Anchor rotation degrees: (0.0, 0.0, 0.0)
+Gun Anchor child count: 2
+  Child: MuzzleLight (OmniLight3D) pos=(0.0, 0.0, -0.6) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  Child: RealWeaponModel (Node3D) pos=(0.0, 0.02, -0.15) rot=(0.0, 0.0, 0.0) scale=(1.15, 1.15, 1.15)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

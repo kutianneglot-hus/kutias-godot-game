@@ -1,0 +1,125 @@
+﻿Godot_v4.7.2-stable_win64.exe : ERROR: Failed to open log file for writing: user://logs/godot.log
+At line:1 char:208
++ ... } catch {}; & 'C:\Users\user\AppData\Local\Temp\031219ff-e00e-498f-ad ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Failed t.../logs/godot.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: rotate_file (core/io/logger.cpp:169)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #0, invalid UID: 'uid://dbracgmpjisom' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #1, invalid UID: 'uid://cls4f5kbc5ko8' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/carbine.glb': In external resource #2, invalid UID: 'uid://c7nkgqlhhwjrb' - 
+using text path instead: 'res://demo/assets/models/weapons/carbine_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+
+--- carbine.glb ---
+carbine2 (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  carbine (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 90.0, 0.0) scale=(1.15, 1.15, 1.15)
+    ak47variant (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.543801, 0.168213, 0.025287) min=(-0.06702, -0.098869, -0.012644) max=(0.476781, 0.069344, 0.012644)
+      akmagazine_low_001 (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.119818, 0.150976, 0.022602) min=(0.064965, -0.156259, -0.011301) max=(0.184783, -0.005282, 0.011301)
+      aktrigger_low_001 (MeshInstance3D) pos=(0.014825, -0.022621, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.014706, 0.024854, 0.004526) min=(-0.007353, -0.012427, -0.002263) max=(0.007353, 0.012427, 0.002263)
+
+--- pump_shotgun.glb ---
+pump_shotgun2 (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  pump_shotgun (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 90.00001, 0.0) scale=(1.4, 1.4, 1.4)
+    shotgun (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.634081, 0.130493, 0.025539) min=(-0.317026, -0.065247, -0.01277) max=(0.317054, 0.065247, 0.01277)
+      shotgunpomp (MeshInstance3D) pos=(0.145852, 0.032732, 0.000074) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.10155, 0.024078, 0.024078) min=(-0.050775, -0.012039, -0.012039) max=(0.050775, 0.012039, 0.012039)
+      shotguntrigger (MeshInstance3D) pos=(-0.073249, 0.01925, 0.003158) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.005515, 0.013329, 0.006802) min=(-0.002853, -0.012936, -0.006802) max=(0.002663, 0.000393, 0.0)
+  rear_stem (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.012, 0.008, 0.008) min=(-0.006, 0.089345, 0.076) max=(0.006, 0.097345, 0.084)
+  rear_ring (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.032, 0.032, 0.008) min=(-0.016, 0.095345, 0.076) max=(0.016, 0.127345, 0.084)
+  front_post (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.0042, 0.029102, 0.006) min=(-0.0021, 0.082243, -0.423) max=(0.0021, 0.111345, -0.417)
+  front_ear-1 (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.003, 0.029102, 0.006) min=(-0.0071, 0.082243, -0.423) max=(-0.0041, 0.111345, -0.417)
+  front_ear1 (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.003, 0.029102, 0.006) min=(0.0041, 0.082243, -0.423) max=(0.0071, 0.111345, -0.417)
+  sight_rear (Node3D) pos=(0.0, 0.111345, 0.08) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  sight_front (Node3D) pos=(0.0, 0.111345, -0.42) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #0, invalid UID: 'uid://d4j2q3ds78ip1' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #1, invalid UID: 'uid://bog5o7prgsfd2' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/pistol.glb': In external resource #2, invalid UID: 'uid://cog4ws62kblos' - u
+sing text path instead: 'res://demo/assets/models/weapons/pistol_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+
+--- pistol.glb ---
+pistol2 (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  pistol (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 90.00001, 0.0) scale=(1.35, 1.35, 1.35)
+    pew (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.136059, 0.065196, 0.012685) min=(-0.080433, -0.041258, -0.006342) max=(0.055626, 0.023939, 0.006342)
+      pewhaut (MeshInstance3D) pos=(-0.011408, 0.033621, 0.000179) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.134537, 0.024318, 0.012609) min=(-0.066524, -0.010048, -0.006305) max=(0.068013, 0.014271, 0.006305)
+      pewmagazine (MeshInstance3D) pos=(-0.046449, -0.011141, 0.000009) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.047436, 0.042872, 0.00858) min=(-0.028048, -0.032364, -0.00429) max=(0.019388, 0.010508, 0.00429)
+      pewtrigger (MeshInstance3D) pos=(-0.012024, 0.01159, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.017348, 0.020622, 0.003271) min=(-0.008, -0.018129, -0.001636) max=(0.009348, 0.002493, 0.001636)
+  rear_stem (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.0075, 0.008, 0.005) min=(-0.00375, 0.062654, 0.0825) max=(0.00375, 0.070654, 0.0875)
+  rear_ring (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.02, 0.02, 0.005) min=(-0.01, 0.068654, 0.0825) max=(0.01, 0.088654, 0.0875)
+  front_post (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.002625, 0.016139, 0.00375) min=(-0.001312, 0.062515, -0.066875) max=(0.001312, 0.078654, -0.063125)
+  front_ear-1 (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.001875, 0.016139, 0.00375) min=(-0.004438, 0.062515, -0.066875) max=(-0.002563, 0.078654, -0.063125)
+  front_ear1 (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.001875, 0.016139, 0.00375) min=(0.002563, 0.062515, -0.066875) max=(0.004438, 0.078654, -0.063125)
+  sight_rear (Node3D) pos=(0.0, 0.078654, 0.085) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  sight_front (Node3D) pos=(0.0, 0.078654, -0.065) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #0, invalid UID: 'uid://0tnequfam
+u00' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #1, invalid UID: 'uid://d06f33nu8
+10de' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/rocket_launcher.glb': In external resource #2, invalid UID: 'uid://ix5q5wm8u
+bei' - using text path instead: 'res://demo/assets/models/weapons/rocket_launcher_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+
+--- rocket_launcher.glb ---
+rocket_launcher2 (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  rocket_launcher (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 90.00001, 0.0) scale=(1.0, 1.0, 1.0)
+    rocketlaucher (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.85423, 0.226252, 0.1228) min=(-0.427177, -0.180248, -0.0614) max=(0.427053, 0.046004, 0.0614)
+      rocketbullet_low (MeshInstance3D) pos=(0.513731, -0.015396, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.483867, 0.131743, 0.131743) min=(-0.241933, -0.065872, -0.065872) max=(0.241933, 0.065872, 0.065872)
+      rockethaut_low (MeshInstance3D) pos=(0.070526, 0.079399, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.098149, 0.12553, 0.033413) min=(-0.049075, -0.062765, -0.016707) max=(0.049075, 0.062765, 0.016707)
+      rockethaut_low_001 (MeshInstance3D) pos=(0.26158, 0.057699, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.075552, 0.096629, 0.025721) min=(-0.037776, -0.048315, -0.01286) max=(0.037776, 0.048315, 0.01286)
+      rockettrigger_low (MeshInstance3D) pos=(0.076973, -0.07942, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.018198, 0.030756, 0.005601) min=(-0.005261, -0.030756, -0.002801) max=(0.012937, 0.0, 0.002801)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #0, invalid UID: 'uid://c3dofd3nw81o
+y' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #1, invalid UID: 'uid://cc2lobpa2cmi
+c' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_1.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+WARNING: 'res://demo/assets/models/weapons/sniper_rifle.glb': In external resource #2, invalid UID: 'uid://cagkwt6oflco
+0' - using text path instead: 'res://demo/assets/models/weapons/sniper_rifle_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] _init (c:/Users/user/Documents/ne-trogat-tut-idet-project/scratch/dump_weapon_nodes.gd:14)
+
+--- sniper_rifle.glb ---
+sniper_rifle2 (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0)
+  sniper_rifle (Node3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 90.0, 0.0) scale=(1.0, 1.0, 1.0)
+    awp (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(1.125325, 0.144868, 0.043641) min=(-0.341116, -0.061857, -0.021821) max=(0.784208, 0.083011, 0.021821)
+      snipermagazine_low (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.062048, 0.054501, 0.025696) min=(-0.010152, -0.031491, -0.012848) max=(0.051895, 0.02301, 0.012848)
+      sniperscope_low (MeshInstance3D) pos=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.276335, 0.055262, 0.052539) min=(-0.106233, 0.087154, -0.026278) max=(0.170101, 0.142416, 0.026261)
+      snipertendon_low (MeshInstance3D) pos=(-0.014204, 0.110033, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.013005, 0.059344, 0.037594) min=(-0.006502, -0.037164, -0.018797) max=(0.006502, 0.02218, 0.018797)
+      snipertendon_low_001 (MeshInstance3D) pos=(0.053202, 0.110033, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.013005, 0.059344, 0.037594) min=(-0.006502, -0.037164, -0.018797) max=(0.006502, 0.02218, 0.018797)
+      snipertrigger_low (MeshInstance3D) pos=(-0.055626, 0.017525, 0.0) rot=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) MESH_AABB: size=(0.012399, 0.018534, 0.018275) min=(-0.00328, -0.016719, -0.009138) max=(0.009119, 0.001816, 0.009138)
