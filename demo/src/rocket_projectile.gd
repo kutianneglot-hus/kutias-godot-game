@@ -42,6 +42,9 @@ func _physics_process(delta: float) -> void:
 	# Raycast check for collision along flight path
 	var space_state := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(current_pos, next_pos)
+	query.collision_mask = 1 | 4 | 8
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
 	if is_instance_valid(_shooter):
 		query.exclude = [_shooter, self]
 	else:

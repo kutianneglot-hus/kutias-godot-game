@@ -19,6 +19,9 @@ signal weapon_switched(weapon_name: String)
 signal player_died()
 signal hit_target(is_headshot: bool)
 signal interaction_available(prompt: String)
+signal reload_progress_changed(is_reloading: bool, progress: float, stage_text: String)
+signal healed_on_kill(amount: float)
+signal near_world_boundary(is_near: bool)
 
 enum WeaponType { RIFLE, SHOTGUN, PISTOL, RPG, MINIGUN, RAILGUN }
 
@@ -60,6 +63,20 @@ class WeaponStats:
 var _weapons: Dictionary = {}
 var _shoot_timer: float = 0.0
 var _reload_timer: float = 0.0
+var _reload_duration: float = 2.0
+var _reload_progress: float = 0.0
+var _reload_blend: float = 0.0
+var _reload_was_empty: bool = false
+var _reload_stage_done: int = 0
+var _shotgun_shell_timer: float = 0.0
+var _shotgun_finishing_pump: bool = false
+var _shotgun_pump_timer: float = 0.0
+var _reload_hand_prop: MeshInstance3D = null
+var _reload_shell_prop: MeshInstance3D = null
+var _reload_rocket_prop: Node3D = null
+var gameplay_paused: bool = false
+var world_bounds: Rect2 = Rect2(-268.0, -198.0, 510.0, 376.0)
+var _was_near_boundary: bool = false
 
 # Camera & Rig
 @onready var _camera_pivot: Node3D = $CameraPivot
@@ -137,6 +154,8 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	add_to_group("player")
+	floor_max_angle = deg_to_rad(55.0)
+	floor_snap_length = 0.25
 	_rng.randomize()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -371,21 +390,37 @@ func _init_weapons() -> void:
 	_weapons[WeaponType.RAILGUN] = railgun
 
 
+func set_gameplay_paused(paused: bool) -> void:
+	gameplay_paused = paused
+	if paused:
+		is_aiming = false
+		velocity.x = 0.0
+		velocity.z = 0.0
+
+
+func set_world_bounds(bounds: Rect2) -> void:
+	world_bounds = bounds
+
+
+func apply_difficulty(diff_data: Dictionary) -> void:
+	max_hp = float(diff_data.get("player_max_hp", 100.0))
+	current_hp = max_hp
+	var ammo_mult: float = float(diff_data.get("ammo_mult", 1.0))
+	for w_key in _weapons.keys():
+		var w: WeaponStats = _weapons[w_key]
+		if w.reserve_ammo < 900:
+			w.reserve_ammo = maxi(w.mag_size, int(round(float(w.reserve_ammo) * ammo_mult)))
+	_emit_ui_updates()
+
+
 func _input(event: InputEvent) -> void:
+	if gameplay_paused:
+		return
+
 	# Click anywhere to immediately recapture mouse
 	if event is InputEventMouseButton and event.pressed:
 		if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			get_viewport().set_input_as_handled()
-			return
-
-	# Escape toggles cursor capture
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_ESCAPE:
-			if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			else:
-				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			get_viewport().set_input_as_handled()
 			return
 
@@ -419,28 +454,29 @@ func _input(event: InputEvent) -> void:
 			else:
 				_cycle_weapon(-1)
 
-	# Hotkeys
-	if event is InputEventKey and event.pressed:
-		match event.keycode:
-			KEY_V:
-				_toggle_flight_mode()
-			KEY_1:
-				if not is_fly_mode: _switch_weapon(WeaponType.RIFLE)
-			KEY_2:
-				if not is_fly_mode: _switch_weapon(WeaponType.SHOTGUN)
-			KEY_3:
-				if not is_fly_mode: _switch_weapon(WeaponType.PISTOL)
-			KEY_4:
-				if not is_fly_mode: _switch_weapon(WeaponType.RPG)
-			KEY_5:
-				if not is_fly_mode: _switch_weapon(WeaponType.MINIGUN)
-			KEY_6:
-				if not is_fly_mode: _switch_weapon(WeaponType.RAILGUN)
-			KEY_R:
-				_start_reload()
-			KEY_F:
-				if _flashlight:
-					_flashlight.visible = not _flashlight.visible
+	# Hotkeys (supports both EN and non-EN layouts via physical_keycode)
+	if event is InputEventKey and event.pressed and not event.echo:
+		var kc: Key = event.keycode
+		var pkc: Key = event.physical_keycode
+		if kc == KEY_V or pkc == KEY_V:
+			_toggle_flight_mode()
+		elif kc == KEY_1 or pkc == KEY_1:
+			if not is_fly_mode: _switch_weapon(WeaponType.RIFLE)
+		elif kc == KEY_2 or pkc == KEY_2:
+			if not is_fly_mode: _switch_weapon(WeaponType.SHOTGUN)
+		elif kc == KEY_3 or pkc == KEY_3:
+			if not is_fly_mode: _switch_weapon(WeaponType.PISTOL)
+		elif kc == KEY_4 or pkc == KEY_4:
+			if not is_fly_mode: _switch_weapon(WeaponType.RPG)
+		elif kc == KEY_5 or pkc == KEY_5:
+			if not is_fly_mode: _switch_weapon(WeaponType.MINIGUN)
+		elif kc == KEY_6 or pkc == KEY_6:
+			if not is_fly_mode: _switch_weapon(WeaponType.RAILGUN)
+		elif kc == KEY_R or pkc == KEY_R:
+			_start_reload()
+		elif kc == KEY_F or pkc == KEY_F:
+			if _flashlight:
+				_flashlight.visible = not _flashlight.visible
 
 
 func _toggle_flight_mode() -> void:
@@ -451,51 +487,54 @@ func _toggle_flight_mode() -> void:
 		if _character_mesh:
 			_character_mesh.visible = false
 	else:
-		collision_mask = 1
+		collision_mask = 9
 		if _character_mesh:
 			_character_mesh.visible = true
 
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if is_dead or gameplay_paused:
 		return
 
 	if is_fly_mode:
 		_process_fly_mode(delta)
+		_enforce_world_bounds()
 		return
 
 	_shoot_timer = maxf(0.0, _shoot_timer - delta)
 
-	# Aiming (RMB)
-	is_aiming = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	# Aiming (RMB) - disabled while reloading for realistic weapon handling
+	is_aiming = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and not is_reloading
 	_aim_blend = lerpf(_aim_blend, 1.0 if is_aiming else 0.0, delta * 14.0)
+	_reload_blend = lerpf(_reload_blend, 1.0 if is_reloading else 0.0, delta * 11.0)
 	if _camera and _spring_arm:
 		var target_fov: float = 50.0 if is_aiming else 75.0
 		_camera.fov = lerpf(_camera.fov, target_fov, delta * 12.0)
 		var target_arm_len: float = 1.55 if is_aiming else 2.4
 		_spring_arm.spring_length = lerpf(_spring_arm.spring_length, target_arm_len, delta * 10.0)
 
-	# Reloading
+	# Realistic Multi-Stage Reloading
 	if is_reloading:
-		_reload_timer -= delta
-		if _reload_timer <= 0.0:
-			_finish_reload()
+		_process_realistic_reload(delta)
 
 	# Movement & Animation
 	_process_movement(delta)
+	_enforce_world_bounds()
 	_update_soldier_animation(delta)
 
 	# Query crosshair 3D point inside physics step (safe for direct_space_state)
 	_current_aim_target = _get_crosshair_target_point()
 
 	# Stamina regeneration (only emit signal when stamina actually changes)
-	if not Input.is_key_pressed(KEY_SHIFT) and current_stamina < max_stamina:
+	if not _key_down(KEY_SHIFT) and current_stamina < max_stamina:
 		current_stamina = minf(max_stamina, current_stamina + 20.0 * delta)
 		stats_changed.emit(current_hp, max_hp, current_stamina, max_stamina)
 
-	# Handle shooting on left mouse
+	# Handle shooting on left mouse (can interrupt shotgun reload if shell loaded)
 	if not is_fly_mode and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		if _shoot_timer <= 0.0:
+		if is_reloading and current_weapon == WeaponType.SHOTGUN and not _shotgun_finishing_pump and (_weapons[WeaponType.SHOTGUN] as WeaponStats).clip_ammo > 0:
+			_cancel_shotgun_reload_and_fire()
+		elif _shoot_timer <= 0.0:
 			_shoot_current_weapon()
 
 	# Camera Recoil recovery
@@ -618,6 +657,13 @@ func _apply_procedural_weapon_ik(sk: Skeleton3D, l1_r: float, l2_r: float, l1_l:
 	var hold_local: Vector3 = (spec["hip_offset"] as Vector3).lerp(spec["ads_offset"] as Vector3, _aim_blend)
 	hold_local.z += _gun_recoil_z * 0.65
 
+	# Apply tactical reload weapon lowering & cant across chest
+	if _reload_blend > 0.005:
+		var rel_offset := Vector3(-0.04, -0.06, 0.04)
+		if current_weapon == WeaponType.RPG:
+			rel_offset = Vector3(-0.06, -0.14, -0.05)
+		hold_local = hold_local.lerp(hold_local + rel_offset, _reload_blend)
+
 	# Follow vertical aim pitch slightly around shoulders so weapon raises/lowers smoothly with camera look
 	var pitch_basis: Basis = Basis(char_basis.x, clampf(_camera_rot_x * 0.75, -deg_to_rad(55.0), deg_to_rad(55.0)))
 	var gun_world_pos: Vector3 = shoulder_mid_w + pitch_basis * (char_basis * hold_local)
@@ -629,12 +675,34 @@ func _apply_procedural_weapon_ik(sk: Skeleton3D, l1_r: float, l2_r: float, l1_l:
 	var look_dir: Vector3 = (aim_pt - gun_world_pos).normalized()
 	if absf(look_dir.dot(Vector3.UP)) < 0.99:
 		_gun_anchor.look_at(aim_pt, Vector3.UP)
+
+	# Realistic reload tilt (canted magwell visible & ergonomic for left hand)
+	if _reload_blend > 0.005:
+		var rel_pitch_deg: float = 20.0
+		var rel_roll_deg: float = 28.0
+		var rel_yaw_deg: float = 24.0
+		if current_weapon == WeaponType.SHOTGUN:
+			rel_pitch_deg = 24.0
+			rel_roll_deg = -38.0 # Roll shotgun sideways to expose bottom loading port
+			rel_yaw_deg = 16.0
+		elif current_weapon == WeaponType.RPG:
+			rel_pitch_deg = -26.0 # Tilt front tube down to insert PG-7 warhead
+			rel_roll_deg = 12.0
+			rel_yaw_deg = 10.0
+		_gun_anchor.rotate_object_local(Vector3.UP, deg_to_rad(rel_yaw_deg * _reload_blend))
+		_gun_anchor.rotate_object_local(Vector3.RIGHT, deg_to_rad(rel_pitch_deg * _reload_blend))
+		_gun_anchor.rotate_object_local(Vector3.BACK, deg_to_rad(rel_roll_deg * _reload_blend))
+
 	if absf(_gun_recoil_pitch) > 0.001:
 		_gun_anchor.rotate_object_local(Vector3.RIGHT, deg_to_rad(_gun_recoil_pitch))
 
-	# 4. Solve Exact 2-Bone IK for Right Arm (grip) & Left Arm (foregrip/support)
+	# 4. Solve Exact 2-Bone IK for Right Arm (grip) & Left Arm (foregrip/support/reload stage)
 	var r_hand_w: Vector3 = _gun_anchor.to_global(spec["r_grip"])
 	var l_hand_w: Vector3 = _gun_anchor.to_global(spec["l_grip"])
+	if _reload_blend > 0.01:
+		var reload_l_target: Vector3 = _compute_reload_left_hand_target(spec, shoulder_mid_w, char_basis)
+		l_hand_w = l_hand_w.lerp(reload_l_target, _reload_blend)
+
 	var r_pole_dir_sk: Vector3 = sk_from_world * (char_basis * (spec["r_pole"] as Vector3)).normalized()
 	var l_pole_dir_sk: Vector3 = sk_from_world * (char_basis * (spec["l_pole"] as Vector3)).normalized()
 
@@ -718,6 +786,9 @@ func _get_crosshair_target_point() -> Vector3:
 	var ray_end := ray_start + cam_forward * 200.0
 
 	var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+	query.collision_mask = 1 | 4
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
 	query.exclude = [self]
 	var hit := space_state.intersect_ray(query)
 	if hit:
@@ -744,7 +815,7 @@ func _update_soldier_animation(delta: float) -> void:
 
 	if is_on_floor():
 		if speed > 0.35:
-			var is_sprint: bool = Input.is_key_pressed(KEY_SHIFT) and current_stamina > 5.0 and not is_aiming
+			var is_sprint: bool = _key_down(KEY_SHIFT) and current_stamina > 5.0 and not is_aiming
 			if is_sprint:
 				if _current_anim != "Run":
 					_current_anim = "Run"
@@ -774,26 +845,30 @@ func _update_soldier_animation(delta: float) -> void:
 			_anim_player.play("Idle", 0.15)
 
 
+func _key_down(kc: Key) -> bool:
+	return Input.is_key_pressed(kc) or Input.is_physical_key_pressed(kc)
+
+
 func _process_fly_mode(delta: float) -> void:
-	var speed: float = fly_sprint_speed if Input.is_key_pressed(KEY_SHIFT) else fly_speed
+	var speed: float = fly_sprint_speed if _key_down(KEY_SHIFT) else fly_speed
 	var input_dir := Vector3.ZERO
 	if _camera:
 		var forward := -_camera.global_transform.basis.z
 		var right := _camera.global_transform.basis.x
 
-		if Input.is_key_pressed(KEY_W): input_dir += forward
-		if Input.is_key_pressed(KEY_S): input_dir -= forward
-		if Input.is_key_pressed(KEY_D): input_dir += right
-		if Input.is_key_pressed(KEY_A): input_dir -= right
-		if Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_E): input_dir += Vector3.UP
-		if Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_CTRL): input_dir -= Vector3.UP
+		if _key_down(KEY_W): input_dir += forward
+		if _key_down(KEY_S): input_dir -= forward
+		if _key_down(KEY_D): input_dir += right
+		if _key_down(KEY_A): input_dir -= right
+		if _key_down(KEY_SPACE) or _key_down(KEY_E): input_dir += Vector3.UP
+		if _key_down(KEY_Q) or _key_down(KEY_CTRL): input_dir -= Vector3.UP
 
 	if input_dir.length_squared() > 0.001:
 		position += input_dir.normalized() * speed * delta
 
 
 func _process_movement(delta: float) -> void:
-	var is_sprinting: bool = Input.is_key_pressed(KEY_SHIFT) and current_stamina > 5.0 and not is_aiming
+	var is_sprinting: bool = _key_down(KEY_SHIFT) and current_stamina > 5.0 and not is_aiming
 	var speed: float = walk_speed
 	if is_aiming:
 		speed = aim_walk_speed
@@ -803,10 +878,10 @@ func _process_movement(delta: float) -> void:
 		stats_changed.emit(current_hp, max_hp, current_stamina, max_stamina)
 
 	var input_dir := Vector3.ZERO
-	if Input.is_key_pressed(KEY_W): input_dir -= transform.basis.z
-	if Input.is_key_pressed(KEY_S): input_dir += transform.basis.z
-	if Input.is_key_pressed(KEY_A): input_dir -= transform.basis.x
-	if Input.is_key_pressed(KEY_D): input_dir += transform.basis.x
+	if _key_down(KEY_W): input_dir -= transform.basis.z
+	if _key_down(KEY_S): input_dir += transform.basis.z
+	if _key_down(KEY_A): input_dir -= transform.basis.x
+	if _key_down(KEY_D): input_dir += transform.basis.x
 
 	input_dir.y = 0.0
 	var target_h_vel := Vector3.ZERO
@@ -825,7 +900,7 @@ func _process_movement(delta: float) -> void:
 
 	# Jump & Gravity
 	if is_on_floor():
-		if Input.is_key_pressed(KEY_SPACE):
+		if _key_down(KEY_SPACE):
 			velocity.y = jump_velocity
 	else:
 		velocity.y -= 22.0 * delta
@@ -1053,21 +1128,26 @@ func _shoot_railgun_beam(w: WeaponStats) -> void:
 
 	var zombies := get_tree().get_nodes_in_group("zombies")
 	var hit_any: bool = false
+	var any_head: bool = false
 	var ray_len := muzzle_pos.distance_to(ray_end)
 
 	for z in zombies:
 		if is_instance_valid(z) and z.has_method("take_damage"):
-			var to_z: Vector3 = z.global_position - muzzle_pos
+			var z_center: Vector3 = z.global_position + Vector3(0.0, 1.05 * z.scale.y, 0.0)
+			var to_z: Vector3 = z_center - muzzle_pos
 			var proj: float = to_z.dot(fire_dir)
 			if proj > 0.0 and proj < ray_len:
 				var closest_pt: Vector3 = muzzle_pos + fire_dir * proj
-				var dist: float = closest_pt.distance_to(z.global_position)
-				if dist <= 2.2:
-					z.take_damage(w.damage, true, muzzle_pos)
+				var dist: float = closest_pt.distance_to(z_center)
+				if dist <= 1.85 * z.scale.y:
+					var is_head: bool = (closest_pt.y >= z.global_position.y + 1.38 * z.scale.y)
+					z.take_damage(w.damage, is_head, muzzle_pos, closest_pt)
 					hit_any = true
+					if is_head:
+						any_head = true
 
 	if hit_any:
-		hit_target.emit(true)
+		hit_target.emit(any_head)
 
 
 func _spawn_plasma_beam(from_pos: Vector3, to_pos: Vector3) -> void:
@@ -1123,6 +1203,9 @@ func _perform_raycast_shooting(w: WeaponStats) -> void:
 		var ray_end: Vector3 = ray_start + ray_dir * 120.0
 
 		var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+		query.collision_mask = 1 | 4
+		query.collide_with_areas = true
+		query.collide_with_bodies = true
 		query.exclude = [self]
 		var result := space_state.intersect_ray(query)
 
@@ -1130,9 +1213,16 @@ func _perform_raycast_shooting(w: WeaponStats) -> void:
 		if result:
 			hit_pos = result["position"]
 			var collider: Object = result["collider"]
-			if collider != null and collider.has_method("take_damage"):
-				var is_headshot: bool = (hit_pos.y >= collider.global_position.y + 1.45)
-				collider.take_damage(w.damage, is_headshot, muzzle_pos)
+			if collider != null and collider.has_meta("zombie_owner"):
+				var z_owner: Object = collider.get_meta("zombie_owner")
+				if is_instance_valid(z_owner) and z_owner.has_method("take_damage"):
+					var is_headshot: bool = bool(collider.get_meta("is_head", false))
+					z_owner.take_damage(w.damage, is_headshot, muzzle_pos, hit_pos)
+					hit_target.emit(is_headshot)
+			elif collider != null and collider.has_method("take_damage"):
+				var z_scale_y: float = (collider as Node3D).scale.y if collider is Node3D else 1.0
+				var is_headshot: bool = (hit_pos.y >= collider.global_position.y + 1.40 * z_scale_y)
+				collider.take_damage(w.damage, is_headshot, muzzle_pos, hit_pos)
 				hit_target.emit(is_headshot)
 			else:
 				_spawn_scenery_sparks(hit_pos)
@@ -1202,20 +1292,302 @@ func _start_reload() -> void:
 		return
 
 	is_reloading = true
-	_reload_timer = w.reload_time
-	if _sound_synth:
-		_sound_synth.play_reload()
+	is_aiming = false
+	_reload_was_empty = (w.clip_ammo <= 0)
+	_reload_stage_done = 0
+	_reload_progress = 0.0
+	_ensure_reload_props()
+
+	if current_weapon == WeaponType.SHOTGUN:
+		_shotgun_shell_timer = 0.38
+		_shotgun_finishing_pump = false
+		_shotgun_pump_timer = 0.0
+		reload_progress_changed.emit(true, 0.0, "ЗАРЯДКА ДРОБОВИКА...")
+	else:
+		_reload_duration = w.reload_time * (1.0 if _reload_was_empty else 0.80)
+		_reload_timer = _reload_duration
+		if _sound_synth and _sound_synth.has_method("play_reload_mag_out"):
+			_sound_synth.play_reload_mag_out()
+		reload_progress_changed.emit(true, 0.0, "СБРОС МАГАЗИНА...")
+
+
+func _process_realistic_reload(delta: float) -> void:
+	var w: WeaponStats = _weapons[current_weapon]
+	if current_weapon == WeaponType.SHOTGUN:
+		if _shotgun_finishing_pump:
+			_shotgun_pump_timer -= delta
+			_reload_progress = clampf(1.0 - (_shotgun_pump_timer / 0.34), 0.75, 1.0)
+			reload_progress_changed.emit(true, _reload_progress, "ПЕРЕДЁРГИВАНИЕ ЦЕВЬЯ...")
+			if _shotgun_pump_timer <= 0.0:
+				_shotgun_finishing_pump = false
+				_hide_reload_props()
+				is_reloading = false
+				reload_progress_changed.emit(false, 1.0, "")
+				_emit_ui_updates()
+			return
+
+		_shotgun_shell_timer -= delta
+		_reload_progress = clampf(1.0 - (_shotgun_shell_timer / 0.38), 0.0, 1.0)
+		if _reload_shell_prop:
+			_reload_shell_prop.visible = true
+		var overall: float = float(w.clip_ammo) / float(maxi(1, w.mag_size))
+		reload_progress_changed.emit(true, overall, "ДОЗАРЯДКА ПАТРОНА (%d/%d)..." % [w.clip_ammo, w.mag_size])
+
+		if _shotgun_shell_timer <= 0.0:
+			if w.clip_ammo < w.mag_size and w.reserve_ammo > 0:
+				w.clip_ammo += 1
+				w.reserve_ammo -= 1
+				_gun_recoil_pitch = 2.6
+				if _sound_synth and _sound_synth.has_method("play_reload_shell"):
+					_sound_synth.play_reload_shell()
+				_emit_ui_updates()
+
+			if w.clip_ammo >= w.mag_size or w.reserve_ammo <= 0:
+				if _reload_was_empty:
+					_shotgun_finishing_pump = true
+					_shotgun_pump_timer = 0.34
+					if _reload_shell_prop:
+						_reload_shell_prop.visible = false
+					if _sound_synth and _sound_synth.has_method("play_shotgun_pump"):
+						_sound_synth.play_shotgun_pump()
+				else:
+					_hide_reload_props()
+					is_reloading = false
+					reload_progress_changed.emit(false, 1.0, "")
+			else:
+				_shotgun_shell_timer = 0.38
+		return
+
+	# Standard Magazine / Drum / Tube / Railgun multi-stage reload
+	_reload_timer -= delta
+	_reload_progress = clampf(1.0 - (_reload_timer / maxf(0.1, _reload_duration)), 0.0, 1.0)
+
+	# Stage 1 -> 2: Drop spent magazine physically onto ground
+	if _reload_stage_done < 1 and _reload_progress >= 0.22:
+		_reload_stage_done = 1
+		if current_weapon in [WeaponType.RIFLE, WeaponType.PISTOL, WeaponType.MINIGUN, WeaponType.RAILGUN]:
+			_spawn_dropped_magazine()
+		if current_weapon == WeaponType.RPG:
+			if _reload_rocket_prop: _reload_rocket_prop.visible = true
+			reload_progress_changed.emit(true, _reload_progress, "ПОДГОТОВКА РАКЕТЫ...")
+		else:
+			if _reload_hand_prop: _reload_hand_prop.visible = true
+			reload_progress_changed.emit(true, _reload_progress, "НОВЫЙ МАГАЗИН...")
+
+	# Stage 2 -> 3: Insert fresh magazine / rocket
+	elif _reload_stage_done < 2 and _reload_progress >= 0.68:
+		_reload_stage_done = 2
+		_hide_reload_props()
+		_gun_recoil_pitch = 4.2
+		_gun_recoil_z = -0.028
+		if _sound_synth and _sound_synth.has_method("play_reload_mag_in"):
+			_sound_synth.play_reload_mag_in()
+		if _reload_was_empty or current_weapon == WeaponType.RPG:
+			reload_progress_changed.emit(true, _reload_progress, "ВЗВОД ЗАТВОРА...")
+		else:
+			reload_progress_changed.emit(true, _reload_progress, "ФИКСАЦИЯ...")
+
+	# Stage 3 -> 4: Rack bolt / charging handle on empty reload
+	elif _reload_stage_done < 3 and _reload_progress >= 0.84:
+		_reload_stage_done = 3
+		if _reload_was_empty or current_weapon == WeaponType.RPG:
+			_gun_recoil_z = 0.035
+			_gun_recoil_pitch = -2.2
+			if _sound_synth and _sound_synth.has_method("play_reload_bolt"):
+				_sound_synth.play_reload_bolt()
+
+	if _reload_progress < 0.22:
+		reload_progress_changed.emit(true, _reload_progress, "СБРОС МАГАЗИНА...")
+	elif _reload_progress < 0.68:
+		reload_progress_changed.emit(true, _reload_progress, "ВСТАВКА МАГАЗИНА..." if current_weapon != WeaponType.RPG else "ЗАРЯДКА РАКЕТЫ...")
+
+	if _reload_timer <= 0.0:
+		_finish_reload()
+
+
+func _cancel_shotgun_reload_and_fire() -> void:
+	_hide_reload_props()
+	_shotgun_finishing_pump = false
+	is_reloading = false
+	reload_progress_changed.emit(false, 0.0, "")
+	if _shoot_timer <= 0.0:
+		_shoot_current_weapon()
 
 
 func _finish_reload() -> void:
 	is_reloading = false
+	_hide_reload_props()
 	var w: WeaponStats = _weapons[current_weapon]
 	var needed: int = w.mag_size - w.clip_ammo
 	var available: int = mini(needed, w.reserve_ammo)
 	w.clip_ammo += available
 	if w.reserve_ammo < 900:
 		w.reserve_ammo -= available
+	reload_progress_changed.emit(false, 1.0, "")
 	_emit_ui_updates()
+
+
+func _compute_reload_left_hand_target(spec: Dictionary, shoulder_mid_w: Vector3, char_basis: Basis) -> Vector3:
+	var belt_pouch_w: Vector3 = shoulder_mid_w + char_basis * Vector3(-0.20, -0.46, -0.14)
+	if current_weapon == WeaponType.SHOTGUN:
+		if _shotgun_finishing_pump:
+			var p_frac: float = clampf(1.0 - _shotgun_pump_timer / 0.34, 0.0, 1.0)
+			var back_z: float = sin(p_frac * PI) * 0.11
+			return _gun_anchor.to_global((spec["l_grip"] as Vector3) + Vector3(0.0, 0.0, back_z))
+		var port_w: Vector3 = _gun_anchor.to_global(Vector3(0.0, -0.04, -0.06))
+		if _reload_progress < 0.45:
+			return port_w.lerp(belt_pouch_w, _reload_progress / 0.45)
+		return belt_pouch_w.lerp(port_w, (_reload_progress - 0.45) / 0.55)
+
+	if current_weapon == WeaponType.RPG:
+		var muzzle_front_w: Vector3 = _gun_anchor.to_global(Vector3(0.0, 0.04, -0.78))
+		var muzzle_in_w: Vector3 = _gun_anchor.to_global(Vector3(0.0, 0.04, -0.58))
+		if _reload_progress < 0.35:
+			return (_gun_anchor.to_global(spec["l_grip"])).lerp(belt_pouch_w, _reload_progress / 0.35)
+		elif _reload_progress < 0.65:
+			return belt_pouch_w.lerp(muzzle_front_w, (_reload_progress - 0.35) / 0.30)
+		elif _reload_progress < 0.85:
+			return muzzle_front_w.lerp(muzzle_in_w, (_reload_progress - 0.65) / 0.20)
+		return muzzle_in_w.lerp(_gun_anchor.to_global(spec["l_grip"]), (_reload_progress - 0.85) / 0.15)
+
+	var magwell_w: Vector3 = _gun_anchor.to_global(Vector3(0.0, -0.09, -0.06))
+	if current_weapon == WeaponType.PISTOL:
+		magwell_w = _gun_anchor.to_global(Vector3(0.0, -0.09, 0.03))
+	var bolt_w: Vector3 = _gun_anchor.to_global(Vector3(-0.04, 0.06, -0.04))
+	var bolt_back_w: Vector3 = _gun_anchor.to_global(Vector3(-0.04, 0.06, 0.05))
+	var foregrip_w: Vector3 = _gun_anchor.to_global(spec["l_grip"])
+
+	var t: float = _reload_progress
+	if t < 0.22:
+		return foregrip_w.lerp(magwell_w, t / 0.22)
+	elif t < 0.45:
+		return magwell_w.lerp(belt_pouch_w, (t - 0.22) / 0.23)
+	elif t < 0.72:
+		return belt_pouch_w.lerp(magwell_w, (t - 0.45) / 0.27)
+	elif t < 0.90 and _reload_was_empty:
+		if t < 0.82:
+			return magwell_w.lerp(bolt_w, (t - 0.72) / 0.10)
+		return bolt_w.lerp(bolt_back_w, (t - 0.82) / 0.08)
+	return magwell_w.lerp(foregrip_w, clampf((t - 0.72) / 0.28, 0.0, 1.0))
+
+
+func _ensure_reload_props() -> void:
+	if not is_instance_valid(_left_hand_attach):
+		return
+	if not is_instance_valid(_reload_hand_prop):
+		_reload_hand_prop = MeshInstance3D.new()
+		var mb := BoxMesh.new()
+		mb.size = Vector3(4.0, 14.0, 6.0) # In Soldier skeleton scale (~0.01m units!)
+		_reload_hand_prop.mesh = mb
+		var mm := StandardMaterial3D.new()
+		mm.albedo_color = Color(0.16, 0.17, 0.20)
+		mm.metallic = 0.75
+		mm.roughness = 0.35
+		_reload_hand_prop.material_override = mm
+		_reload_hand_prop.position = Vector3(0.0, 6.0, 0.0)
+		_reload_hand_prop.visible = false
+		_left_hand_attach.add_child(_reload_hand_prop)
+
+	if not is_instance_valid(_reload_shell_prop):
+		_reload_shell_prop = MeshInstance3D.new()
+		var scyl := CylinderMesh.new()
+		scyl.top_radius = 1.1
+		scyl.bottom_radius = 1.1
+		scyl.height = 5.8
+		scyl.radial_segments = 8
+		_reload_shell_prop.mesh = scyl
+		var sm := StandardMaterial3D.new()
+		sm.albedo_color = Color(0.85, 0.14, 0.12)
+		sm.roughness = 0.4
+		_reload_shell_prop.material_override = sm
+		_reload_shell_prop.position = Vector3(0.0, 5.0, 0.0)
+		_reload_shell_prop.visible = false
+		_left_hand_attach.add_child(_reload_shell_prop)
+
+	if not is_instance_valid(_reload_rocket_prop):
+		_reload_rocket_prop = Node3D.new()
+		var rcyl := CylinderMesh.new()
+		rcyl.top_radius = 2.2
+		rcyl.bottom_radius = 2.8
+		rcyl.height = 24.0
+		rcyl.radial_segments = 10
+		var rmi := MeshInstance3D.new()
+		rmi.mesh = rcyl
+		var rmat := StandardMaterial3D.new()
+		rmat.albedo_color = Color(0.24, 0.34, 0.20)
+		rmi.material_override = rmat
+		_reload_rocket_prop.add_child(rmi)
+		_reload_rocket_prop.position = Vector3(0.0, 7.0, 0.0)
+		_reload_rocket_prop.visible = false
+		_left_hand_attach.add_child(_reload_rocket_prop)
+
+
+func _hide_reload_props() -> void:
+	if is_instance_valid(_reload_hand_prop): _reload_hand_prop.visible = false
+	if is_instance_valid(_reload_shell_prop): _reload_shell_prop.visible = false
+	if is_instance_valid(_reload_rocket_prop): _reload_rocket_prop.visible = false
+
+
+func _spawn_dropped_magazine() -> void:
+	var parent_scene := get_parent()
+	if not parent_scene or not is_instance_valid(_gun_anchor):
+		return
+	var mag := MeshInstance3D.new()
+	var mbox := BoxMesh.new()
+	if current_weapon == WeaponType.PISTOL:
+		mbox.size = Vector3(0.025, 0.12, 0.038)
+	elif current_weapon == WeaponType.MINIGUN:
+		mbox.size = Vector3(0.16, 0.18, 0.18)
+	else:
+		mbox.size = Vector3(0.032, 0.17, 0.068)
+	mag.mesh = mbox
+	var mmat := StandardMaterial3D.new()
+	mmat.albedo_color = Color(0.15, 0.16, 0.19)
+	mmat.metallic = 0.80
+	mmat.roughness = 0.35
+	mag.material_override = mmat
+	mag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent_scene.add_child(mag)
+
+	var start_pos: Vector3 = _gun_anchor.to_global(Vector3(0.0, -0.09, -0.05))
+	mag.global_position = start_pos
+	mag.global_rotation = _gun_anchor.global_rotation
+	var floor_y: float = global_position.y + 0.04
+	var drop_target := start_pos + _gun_anchor.global_transform.basis * Vector3(-0.12, 0.0, 0.08)
+	drop_target.y = floor_y
+
+	var tw := mag.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(mag, "global_position", drop_target, 0.36).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(mag, "rotation", Vector3(_rng.randf_range(-3.0, 3.0), _rng.randf_range(-3.0, 3.0), _rng.randf_range(-3.0, 3.0)), 0.36)
+	tw.chain().tween_callback(func():
+		get_tree().create_timer(2.8).timeout.connect(func(): if is_instance_valid(mag): mag.queue_free())
+	)
+
+
+func _enforce_world_bounds() -> void:
+	if world_bounds.size.x <= 1.0:
+		return
+	var min_x: float = world_bounds.position.x + 1.2
+	var max_x: float = world_bounds.end.x - 1.2
+	var min_z: float = world_bounds.position.y + 1.2
+	var max_z: float = world_bounds.end.y - 1.2
+	global_position.x = clampf(global_position.x, min_x, max_x)
+	global_position.z = clampf(global_position.z, min_z, max_z)
+
+	if is_fly_mode:
+		global_position.y = clampf(global_position.y, 0.5, 260.0)
+	elif global_position.y < -2.0:
+		global_position.y = 0.5
+		velocity.y = 0.0
+
+	var is_near: bool = (
+		global_position.x <= min_x + 4.5 or global_position.x >= max_x - 4.5 or
+		global_position.z <= min_z + 4.5 or global_position.z >= max_z - 4.5
+	)
+	if is_near != _was_near_boundary:
+		_was_near_boundary = is_near
+		near_world_boundary.emit(is_near)
 
 
 func _cycle_weapon(dir: int) -> void:
@@ -1410,6 +1782,22 @@ func heal(amount: float) -> void:
 		if current_hp > 30.0:
 			_sound_synth.set_low_health(false)
 	stats_changed.emit(current_hp, max_hp, current_stamina, max_stamina)
+
+
+func heal_on_kill(amount: float) -> void:
+	if is_dead or amount <= 0.0:
+		return
+	var prev_hp: float = current_hp
+	current_hp = minf(max_hp, current_hp + amount)
+	var gained: float = current_hp - prev_hp
+	if _sound_synth:
+		if _sound_synth.has_method("play_kill_heal"):
+			_sound_synth.play_kill_heal()
+		if current_hp > 30.0:
+			_sound_synth.set_low_health(false)
+	stats_changed.emit(current_hp, max_hp, current_stamina, max_stamina)
+	if gained > 0.05:
+		healed_on_kill.emit(gained)
 
 
 func add_ammo(weapon_type: WeaponType, amount: int) -> void:

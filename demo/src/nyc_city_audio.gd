@@ -1,91 +1,57 @@
 extends Node
 class_name NYCCityAudio
 
-## Pure Procedural Audio Generator for NYC Urban Soundscape
-## Generates traffic rumble, low wind canyons, and distant car horns in real-time.
+## Clean Looping 44.1kHz Urban Wind & City Ambience Player
+## Replaces harsh 16kHz real-time noise generator with warm seamless WAV ambience.
 
 @export var enabled: bool = true
 @export var volume: float = 0.55
 
 var _player: AudioStreamPlayer
-var _generator: AudioStreamGenerator
-var _playback: AudioStreamGeneratorPlayback
-
-var _phase_rumble: float = 0.0
-var _rumble_filter: float = 0.0
-var _horn_timer: float = 4.0
-var _horn_active: bool = false
-var _horn_duration: float = 0.0
-var _horn_phase_a: float = 0.0
-var _horn_phase_b: float = 0.0
-var _horn_freq_a: float = 340.0
-var _horn_freq_b: float = 415.0
-
-var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	_rng.randomize()
 	_player = AudioStreamPlayer.new()
-	_player.name = "AudioPlayer"
-	_generator = AudioStreamGenerator.new()
-	_generator.mix_rate = 16000
-	_generator.buffer_length = 0.08
-	_player.stream = _generator
+	_player.name = "CityAmbiencePlayer"
+	_player.volume_db = linear_to_db(clampf(volume * 0.14, 0.001, 1.0))
 	add_child(_player)
-	_player.play()
-	_playback = _player.get_stream_playback()
+
+	var wav := _load_loop_wav("res://demo/assets/audio/city_ambience.wav")
+	if wav != null:
+		_player.stream = wav
+		if enabled:
+			_player.play()
 
 
-func _process(delta: float) -> void:
-	if not enabled or _playback == null:
+func _load_loop_wav(res_path: String) -> AudioStreamWAV:
+	if ResourceLoader.exists(res_path):
+		var res := ResourceLoader.load(res_path)
+		if res is AudioStreamWAV:
+			var dup := (res as AudioStreamWAV).duplicate() as AudioStreamWAV
+			dup.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			dup.loop_begin = 0
+			dup.loop_end = int(dup.data.size() / 2)
+			return dup
+	var abs_path := ProjectSettings.globalize_path(res_path)
+	if FileAccess.file_exists(abs_path):
+		var bytes := FileAccess.get_file_as_bytes(abs_path)
+		if bytes.size() > 44:
+			var wav := AudioStreamWAV.new()
+			wav.format = AudioStreamWAV.FORMAT_16_BITS
+			wav.mix_rate = 44100
+			wav.stereo = false
+			wav.data = bytes.slice(44)
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.data.size() / 2)
+			return wav
+	return null
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(_player):
 		return
-
-	# Horn scheduling
-	_horn_timer -= delta
-	if _horn_timer <= 0.0 and not _horn_active:
-		_trigger_distant_horn()
-
-	if _horn_active:
-		_horn_duration -= delta
-		if _horn_duration <= 0.0:
-			_horn_active = false
-			_horn_timer = _rng.randf_range(8.0, 18.0)
-
-	_fill_audio_buffer()
-
-
-func _trigger_distant_horn() -> void:
-	_horn_active = true
-	_horn_duration = _rng.randf_range(0.25, 0.55)
-	_horn_freq_a = _rng.randf_range(320.0, 380.0)
-	_horn_freq_b = _horn_freq_a * 1.22
-
-
-func _fill_audio_buffer() -> void:
-	var frames_available: int = mini(_playback.get_frames_available(), 512)
-	if frames_available <= 0:
-		return
-
-	var rate := _generator.mix_rate
-	var sample_time := 1.0 / rate
-
-	for i in range(frames_available):
-		# 1. Urban Brown Noise Rumble
-		var white := _rng.randf_range(-1.0, 1.0)
-		_rumble_filter = (_rumble_filter * 0.94) + (white * 0.06)
-		var rumble_sample: float = _rumble_filter * 0.35
-
-		# 2. Distant Car Horn
-		var horn_sample: float = 0.0
-		if _horn_active:
-			_horn_phase_a += _horn_freq_a * sample_time
-			_horn_phase_b += _horn_freq_b * sample_time
-			var raw_horn := (sin(_horn_phase_a * TAU) + sin(_horn_phase_b * TAU) * 0.8) * 0.5
-			# Gentle envelope
-			var env := sin(clampf(_horn_duration / 0.45, 0.0, 1.0) * PI)
-			horn_sample = raw_horn * env * 0.18
-
-		var final_val := (rumble_sample + horn_sample) * volume
-		_playback.push_frame(Vector2(final_val, final_val))
-
+	if enabled and _player.stream != null and not _player.playing:
+		_player.play()
+	elif not enabled and _player.playing:
+		_player.stop()
